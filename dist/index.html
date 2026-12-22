@@ -1,0 +1,608 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="TaskFlow — A modern productivity and task management workspace featuring a real-time analog clock, smart priority tracking, and automatic local persistence."
+    />
+    <title>TaskFlow — Make Every Day Count</title>
+
+    <!-- Google Fonts: clean modern sans-serif & monospace for digital clock -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap"
+      rel="stylesheet"
+    />
+
+    <script type="module" crossorigin src="/assets/index-BVCUbvYO.js"></script>
+    <link rel="stylesheet" crossorigin href="/assets/index-zzE-81pF.css">
+  </head>
+  <body>
+    <!-- Ambient background layers for deep navy & purple atmosphere -->
+    <div class="bg-ambient" aria-hidden="true">
+      <div class="bg-glow bg-glow-purple"></div>
+      <div class="bg-glow bg-glow-blue"></div>
+      <div class="bg-glow bg-glow-violet"></div>
+      <div class="bg-grid"></div>
+    </div>
+
+    <!-- ================================================================
+         NAVIGATION BAR
+         ================================================================ -->
+    <header class="site-header" id="site-header">
+      <div class="container nav-container">
+        <a href="#home" class="brand" aria-label="TaskFlow Home">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <circle cx="14" cy="14" r="9.5" stroke="url(#brand-grad)" stroke-width="2.2" />
+              <path
+                d="M14 9V14L17.6 16.2"
+                stroke="#FFD166"
+                stroke-width="2.2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+              <defs>
+                <linearGradient id="brand-grad" x1="4" y1="4" x2="24" y2="24" gradientUnits="userSpaceOnUse">
+                  <stop stop-color="#A855F7" />
+                  <stop offset="0.6" stop-color="#60A5FA" />
+                  <stop offset="1" stop-color="#FFD166" />
+                </linearGradient>
+              </defs>
+            </svg>
+          </span>
+          <span class="brand-name">Task<span class="brand-accent">Flow</span></span>
+        </a>
+
+        <nav class="main-nav" aria-label="Primary navigation">
+          <a href="#home" class="nav-link">Home</a>
+          <a href="#workspace" class="nav-cta">
+            My Workspace
+            <svg viewBox="0 0 20 20" fill="none" aria-hidden="true">
+              <path
+                d="M4.5 10H15.5M15.5 10L11 5.5M15.5 10L11 14.5"
+                stroke="currentColor"
+                stroke-width="1.8"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+            </svg>
+          </a>
+        </nav>
+      </div>
+    </header>
+
+    <main>
+      <!-- ================================================================
+           LANDING / HERO SECTION WITH LIVE ANALOG CLOCK
+           ================================================================ -->
+      <section class="hero" id="home">
+        <div class="container hero-grid">
+          <!-- Left: Messaging & CTA -->
+          <div class="hero-content">
+            <div class="eyebrow">
+              <span class="eyebrow-dot" aria-hidden="true"></span>
+              Focused Productivity Workspace
+            </div>
+
+            <h1 class="hero-title">
+              Make Every Day <span class="text-gradient">Count.</span>
+            </h1>
+
+            <p class="hero-description">
+              Stay aligned with your time and priorities in one calm workspace.
+              Track daily tasks, filter what matters most, and watch steady
+              progress build throughout your day.
+            </p>
+
+            <div class="hero-actions">
+              <a href="#workspace" class="btn btn-primary btn-lg" id="open-workspace-btn">
+                Open My Workspace
+                <svg viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                  <path
+                    d="M4.5 10H15.5M15.5 10L11 5.5M15.5 10L11 14.5"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  />
+                </svg>
+              </a>
+              <a href="#progress-overview" class="btn btn-ghost btn-lg">
+                View Progress
+              </a>
+            </div>
+
+            <div class="hero-highlights" aria-label="Key features">
+              <div class="highlight-item">
+                <span class="highlight-label">Live Clock</span>
+                <span class="highlight-value">Local Real-Time</span>
+              </div>
+              <div class="highlight-divider" aria-hidden="true"></div>
+              <div class="highlight-item">
+                <span class="highlight-label">Organization</span>
+                <span class="highlight-value">Priorities &amp; Filters</span>
+              </div>
+              <div class="highlight-divider" aria-hidden="true"></div>
+              <div class="highlight-item">
+                <span class="highlight-label">Persistence</span>
+                <span class="highlight-value">Auto-Saved Locally</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right: Large Circular Analog Clock (Main Visual Feature) -->
+          <div class="hero-clock-column">
+            <div class="clock-stage" id="clock-tilt-stage">
+              <div class="clock-outer-glow" aria-hidden="true"></div>
+
+              <!-- Circular analog dial -->
+              <div
+                class="analog-clock"
+                id="analog-clock"
+                role="img"
+                aria-label="Live analog clock showing current local time"
+              >
+                <!-- Sweeping SVG second arc around the bezel -->
+                <svg class="clock-progress-ring" viewBox="0 0 390 390" aria-hidden="true">
+                  <defs>
+                    <linearGradient id="clock-arc-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+                      <stop offset="0%" stop-color="#A855F7" />
+                      <stop offset="55%" stop-color="#60A5FA" />
+                      <stop offset="100%" stop-color="#FFD166" />
+                    </linearGradient>
+                  </defs>
+                  <circle class="clock-ring-track" cx="195" cy="195" r="185" />
+                  <circle
+                    class="clock-ring-progress"
+                    id="clock-second-arc"
+                    cx="195"
+                    cy="195"
+                    r="185"
+                  />
+                </svg>
+
+                <!-- Recessed glass bezel and dial face -->
+                <div class="clock-bezel">
+                  <div class="clock-face" id="clock-face">
+                    <!-- Decorative concentric dial groove -->
+                    <div class="clock-inner-ring" aria-hidden="true"></div>
+                    <div class="clock-brand-mark" aria-hidden="true">TASKFLOW</div>
+
+                    <!-- Tick marks and numerals are generated by src/clock.js -->
+                    <div class="clock-ticks" id="clock-ticks" aria-hidden="true"></div>
+                    <div class="clock-numerals" id="clock-numerals" aria-hidden="true"></div>
+
+                    <!-- Moving clock hands -->
+                    <div class="clock-hand hand-hour" id="hour-hand"></div>
+                    <div class="clock-hand hand-minute" id="minute-hand"></div>
+                    <div class="clock-hand hand-second" id="second-hand">
+                      <span class="second-tail"></span>
+                    </div>
+
+                    <!-- Center metallic cap -->
+                    <div class="clock-center-cap" aria-hidden="true"></div>
+
+                    <!-- Subtle curved glass reflection -->
+                    <div class="clock-glass-sheen" aria-hidden="true"></div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Digital time & date readout card -->
+              <div class="clock-digital-card glass-card">
+                <div class="digital-time-row">
+                  <span class="digital-time" id="digital-time">--:--:--</span>
+                  <span class="digital-period" id="digital-period">--</span>
+                </div>
+                <div class="digital-date" id="current-date">Loading date...</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================================================================
+           WORKSPACE & DASHBOARD SECTION
+           ================================================================ -->
+      <section class="workspace" id="workspace">
+        <div class="container">
+          <div class="section-header">
+            <span class="section-tag">My Workspace</span>
+            <h2 class="section-title">Your Focus Dashboard</h2>
+            <p class="section-subtitle">
+              Capture priorities, track completion in real time, and keep every
+              task saved automatically in your browser.
+            </p>
+          </div>
+
+          <!-- Unified Overview: Progress Ring Panel + 4 Statistics Cards -->
+          <div class="overview-grid" id="progress-overview">
+            <!-- Left: Circular Progress Summary & Progress Bar -->
+            <div class="progress-panel glass-card" aria-label="Overall progress">
+              <div class="progress-ring-wrap">
+                <svg class="progress-ring-svg" viewBox="0 0 140 140" aria-hidden="true">
+                  <defs>
+                    <linearGradient id="progress-ring-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+                      <stop offset="0%" stop-color="#8B5CF6" />
+                      <stop offset="55%" stop-color="#60A5FA" />
+                      <stop offset="100%" stop-color="#FFD166" />
+                    </linearGradient>
+                  </defs>
+                  <circle class="progress-ring-bg" cx="70" cy="70" r="58" />
+                  <circle
+                    class="progress-ring-fill"
+                    id="progress-ring-fill"
+                    cx="70"
+                    cy="70"
+                    r="58"
+                  />
+                </svg>
+                <div class="progress-ring-center">
+                  <span class="progress-percent" id="progress-percent-badge">0%</span>
+                  <span class="progress-ring-label">Complete</span>
+                </div>
+              </div>
+
+              <div class="progress-details">
+                <div class="progress-title-row">
+                  <h3 class="progress-title">Daily Progress</h3>
+                  <span class="progress-count" id="progress-count">0 of 0 tasks completed</span>
+                </div>
+                <p class="progress-message" id="motivational-message">
+                  Focus starts with a single task. Complete your first item to build momentum.
+                </p>
+                <div
+                  class="progress-track"
+                  role="progressbar"
+                  aria-valuemin="0"
+                  aria-valuemax="100"
+                  aria-valuenow="0"
+                  id="progress-track"
+                >
+                  <div class="progress-fill" id="progress-bar-fill"></div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Right: 2x2 Statistics Grid -->
+            <div class="stats-grid" aria-label="Task statistics">
+              <article class="stat-card glass-card">
+                <div class="stat-icon stat-icon-total" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none">
+                    <path
+                      d="M9 5H7C5.895 5 5 5.895 5 7V19C5 20.105 5.895 21 7 21H17C18.105 21 19 20.105 19 19V7C19 5.895 18.105 5 17 5H15M9 5C9 3.895 9.895 3 11 3H13C14.105 3 15 3.895 15 5M9 5C9 6.105 9.895 7 11 7H13C14.105 7 15 6.105 15 5M9 12H15M9 16H13"
+                      stroke="currentColor"
+                      stroke-width="1.8"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    />
+                  </svg>
+                </div>
+                <div class="stat-body">
+                  <span class="stat-label">Total Tasks</span>
+                  <span class="stat-value" id="stat-total">0</span>
+                </div>
+              </article>
+
+              <article class="stat-card glass-card">
+                <div class="stat-icon stat-icon-completed" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none">
+                    <path
+                      d="M9 12.75L11.25 15L15 9.75M21 12C21 16.9706 16.9706 21 12 21C7.02944 21 3 16.9706 3 12C3 7.02944 7.02944 3 12 3C16.9706 3 21 7.02944 21 12Z"
+                      stroke="currentColor"
+                      stroke-width="1.8"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    />
+                  </svg>
+                </div>
+                <div class="stat-body">
+                  <span class="stat-label">Completed</span>
+                  <span class="stat-value" id="stat-completed">0</span>
+                </div>
+              </article>
+
+              <article class="stat-card glass-card">
+                <div class="stat-icon stat-icon-remaining" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none">
+                    <path
+                      d="M12 6V12L15.75 14.25M21 12C21 16.9706 16.9706 21 12 21C7.02944 21 3 16.9706 3 12C3 7.02944 7.02944 3 12 3C16.9706 3 21 7.02944 21 12Z"
+                      stroke="currentColor"
+                      stroke-width="1.8"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    />
+                  </svg>
+                </div>
+                <div class="stat-body">
+                  <span class="stat-label">Remaining</span>
+                  <span class="stat-value" id="stat-remaining">0</span>
+                </div>
+              </article>
+
+              <article class="stat-card glass-card stat-card-progress">
+                <div class="stat-icon stat-icon-progress" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none">
+                    <path
+                      d="M4 18L9 13L13 17L20 8M20 8H15M20 8V13"
+                      stroke="currentColor"
+                      stroke-width="1.8"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    />
+                  </svg>
+                </div>
+                <div class="stat-body">
+                  <span class="stat-label">Progress</span>
+                  <span class="stat-value" id="stat-progress">0%</span>
+                </div>
+              </article>
+            </div>
+          </div>
+
+          <!-- ============================================================
+               TASK CREATION & TASK LIST GRID
+               ============================================================ -->
+          <div class="tasks-grid">
+            <!-- Left: Task Creation Form -->
+            <aside class="task-form-card glass-card">
+              <div class="card-heading">
+                <h3>Add New Task</h3>
+                <p>Define your next action and assign its priority.</p>
+              </div>
+
+              <form id="task-form" novalidate>
+                <div class="form-group">
+                  <label for="task-title-input" class="form-label">Task Title</label>
+                  <input
+                    type="text"
+                    id="task-title-input"
+                    class="form-input"
+                    placeholder="e.g. Complete JavaScript module notes"
+                    maxlength="120"
+                    autocomplete="off"
+                    required
+                  />
+                  <div class="form-meta">
+                    <span class="form-error" id="task-error-msg" role="alert"></span>
+                    <span class="char-counter" id="task-char-count">0/120</span>
+                  </div>
+                </div>
+
+                <div class="form-group">
+                  <span class="form-label">Priority Level</span>
+                  <div class="priority-selector" role="radiogroup" aria-label="Task priority">
+                    <label class="priority-option priority-option-high">
+                      <input type="radio" name="task-priority" value="High" />
+                      <span>High</span>
+                    </label>
+                    <label class="priority-option priority-option-medium">
+                      <input type="radio" name="task-priority" value="Medium" checked />
+                      <span>Medium</span>
+                    </label>
+                    <label class="priority-option priority-option-low">
+                      <input type="radio" name="task-priority" value="Low" />
+                      <span>Low</span>
+                    </label>
+                  </div>
+                </div>
+
+                <button type="submit" class="btn btn-primary btn-block" id="add-task-btn">
+                  <svg viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                    <path
+                      d="M10 4.5V15.5M4.5 10H15.5"
+                      stroke="currentColor"
+                      stroke-width="2"
+                      stroke-linecap="round"
+                    />
+                  </svg>
+                  Add Task
+                </button>
+
+                <div
+                  class="form-success"
+                  id="task-success-msg"
+                  role="status"
+                  aria-live="polite"
+                  hidden
+                ></div>
+              </form>
+
+              <div class="form-footer-info">
+                <div class="save-indicator">
+                  <span class="save-dot" aria-hidden="true"></span>
+                  Saved automatically in LocalStorage
+                </div>
+                <div class="priority-legend" aria-label="Priority color legend">
+                  <span class="legend-item"><i class="legend-dot dot-high"></i>High</span>
+                  <span class="legend-item"><i class="legend-dot dot-medium"></i>Medium</span>
+                  <span class="legend-item"><i class="legend-dot dot-low"></i>Low</span>
+                </div>
+              </div>
+            </aside>
+
+            <!-- Right: Search, Filter & Task List -->
+            <section class="task-list-card glass-card" aria-label="Task list">
+              <div class="list-toolbar">
+                <div class="search-box">
+                  <svg class="search-icon" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                    <path
+                      d="M17.5 17.5L13.875 13.875M15.8333 9.16667C15.8333 12.8486 12.8486 15.8333 9.16667 15.8333C5.48477 15.8333 2.5 12.8486 2.5 9.16667C2.5 5.48477 5.48477 2.5 9.16667 2.5C12.8486 2.5 15.8333 5.48477 15.8333 9.16667Z"
+                      stroke="currentColor"
+                      stroke-width="1.8"
+                      stroke-linecap="round"
+                    />
+                  </svg>
+                  <input
+                    type="search"
+                    id="task-search-input"
+                    class="search-input"
+                    placeholder="Search tasks..."
+                    aria-label="Search tasks"
+                    autocomplete="off"
+                  />
+                  <button
+                    type="button"
+                    class="search-clear"
+                    id="btn-clear-search"
+                    aria-label="Clear search"
+                    hidden
+                  >
+                    <svg viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                      <path
+                        d="M5 5L15 15M15 5L5 15"
+                        stroke="currentColor"
+                        stroke-width="1.8"
+                        stroke-linecap="round"
+                      />
+                    </svg>
+                  </button>
+                </div>
+
+                <div class="filter-tabs" role="tablist" aria-label="Filter tasks">
+                  <button
+                    type="button"
+                    class="filter-tab is-active"
+                    data-filter="all"
+                    role="tab"
+                    aria-selected="true"
+                  >
+                    All <span class="tab-count" id="count-all">0</span>
+                  </button>
+                  <button
+                    type="button"
+                    class="filter-tab"
+                    data-filter="active"
+                    role="tab"
+                    aria-selected="false"
+                  >
+                    Active <span class="tab-count" id="count-active">0</span>
+                  </button>
+                  <button
+                    type="button"
+                    class="filter-tab"
+                    data-filter="completed"
+                    role="tab"
+                    aria-selected="false"
+                  >
+                    Completed <span class="tab-count" id="count-completed">0</span>
+                  </button>
+                </div>
+              </div>
+
+              <!-- Dynamic Task List -->
+              <ul class="task-list" id="task-list" aria-live="polite"></ul>
+
+              <!-- Empty State -->
+              <div class="empty-state" id="task-empty-state" hidden>
+                <div class="empty-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none">
+                    <path
+                      d="M9 5H7C5.895 5 5 5.895 5 7V19C5 20.105 5.895 21 7 21H17C18.105 21 19 20.105 19 19V7C19 5.895 18.105 5 17 5H15M9 5C9 3.895 9.895 3 11 3H13C14.105 3 15 3.895 15 5M9 5C9 6.105 9.895 7 11 7H13C14.105 7 15 6.105 15 5"
+                      stroke="currentColor"
+                      stroke-width="1.6"
+                      stroke-linecap="round"
+                    />
+                  </svg>
+                </div>
+                <h4 class="empty-title" id="empty-state-title">No tasks yet</h4>
+                <p class="empty-text" id="empty-state-text">
+                  Add your first task using the form to start organizing your day.
+                </p>
+              </div>
+            </section>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- ================================================================
+         EDIT TASK MODAL
+         ================================================================ -->
+    <div
+      class="modal-backdrop"
+      id="edit-modal"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="edit-modal-title"
+      hidden
+    >
+      <div class="modal-card glass-card">
+        <div class="modal-header">
+          <h3 id="edit-modal-title">Edit Task</h3>
+          <button
+            type="button"
+            class="icon-btn"
+            id="btn-close-modal"
+            aria-label="Close edit dialog"
+          >
+            <svg viewBox="0 0 20 20" fill="none" aria-hidden="true">
+              <path
+                d="M5 5L15 15M15 5L5 15"
+                stroke="currentColor"
+                stroke-width="1.8"
+                stroke-linecap="round"
+              />
+            </svg>
+          </button>
+        </div>
+
+        <form id="edit-task-form" novalidate>
+          <div class="form-group">
+            <label for="edit-title-input" class="form-label">Task Title</label>
+            <input
+              type="text"
+              id="edit-title-input"
+              class="form-input"
+              maxlength="120"
+              required
+            />
+            <span class="form-error" id="edit-error-msg" role="alert"></span>
+          </div>
+
+          <div class="form-group">
+            <span class="form-label">Priority Level</span>
+            <div class="priority-selector" role="radiogroup" aria-label="Edit task priority">
+              <label class="priority-option priority-option-high">
+                <input type="radio" name="edit-priority" value="High" />
+                <span>High</span>
+              </label>
+              <label class="priority-option priority-option-medium">
+                <input type="radio" name="edit-priority" value="Medium" />
+                <span>Medium</span>
+              </label>
+              <label class="priority-option priority-option-low">
+                <input type="radio" name="edit-priority" value="Low" />
+                <span>Low</span>
+              </label>
+            </div>
+          </div>
+
+          <div class="modal-actions">
+            <button type="button" class="btn btn-ghost" id="btn-cancel-edit">Cancel</button>
+            <button type="submit" class="btn btn-primary" id="btn-save-edit">Save Changes</button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <!-- Subtle toast notifications -->
+    <div class="toast-container" id="toast-container" aria-live="polite" aria-atomic="true"></div>
+
+    <!-- Footer -->
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <div class="footer-brand">
+          <span class="brand-name">Task<span class="brand-accent">Flow</span></span>
+          <span class="footer-note">Built with HTML, CSS, JavaScript &amp; Vite</span>
+        </div>
+        <a href="#home" class="footer-top-link">Back to Top</a>
+      </div>
+    </footer>
+
+  </body>
+</html>

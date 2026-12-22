@@ -1,0 +1,15 @@
+{
+  "name": "taskflow",
+  "private": true,
+  "version": "1.0.0",
+  "description": "TaskFlow - Modern Productivity & Task Management Website with a Live Analog Clock, built with HTML, CSS, Vanilla JavaScript, Vite, and LocalStorage.",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview"
+  },
+  "devDependencies": {
+    "vite": "^6.1.0"
+  }
+}
